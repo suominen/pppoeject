@@ -3,7 +3,7 @@ title: "PPPoEject (CVE-2026-68121) — Linux PPPoE sendmsg use-after-free"
 description: "Linux kernel PPPoE sendmsg stale skb-head use-after-free (CVE-2026-68121, PPPoEject) — an unprivileged local user escalates to root through a device-header-callback skb reallocation, with a public exploit — distro patch status tracker"
 layout: "single"
 date: 2026-09-18
-lastmod: 2026-09-28
+lastmod: 2026-10-06
 cover:
   image: "pppoeject-tracker.png"
   alt: "PPPoEject — Linux kernel PPPoE sendmsg stale skb-head use-after-free tracker"
@@ -139,7 +139,7 @@ last updated.
 | Linux kernel | 5.15.x | 5.15.221 | 5.15.216 | 2026-08-19 | :white_check_mark: Fixed |
 | Linux kernel | 5.10.x | 5.10.270 | 5.10.265 | 2026-08-19 | :white_check_mark: Fixed |
 | Debian | sid (unstable) | 7.2.8-1 | 7.1.6-1 | 2026-08-04 | :white_check_mark: Fixed |
-| Debian | forky (testing) | 7.2.6-1 | 7.1.6-1 | 2026-08-17 | :white_check_mark: Fixed |
+| Debian | forky (testing) | 7.2.6-1 | 7.1.6-1 | 2026-08-07 | :white_check_mark: Fixed |
 | Debian | 13 (trixie) | 6.12.107-1 | 6.12.101-1 | 2026-08-06 | :white_check_mark: Fixed |
 | Debian | 12 (bookworm) | 6.1.187-1 | 6.1.187-1 | 2026-09-08 | :white_check_mark: Fixed |
 | Proxmox VE | 9 (default) | 7.0.14-19 | 7.0.14-17 | 2026-09-11 | :white_check_mark: Fixed — via Ubuntu-7.0.0-38.38 |
@@ -469,8 +469,9 @@ readers never need it.
   - sid resolved *fixed*; the tracker's fixed version for unstable is
     `7.1.6-1` (the 7.1 branch's first-fixed release), first seen in the
     archive 2026-08-04 per snapshot.debian.org.
-  - forky (testing) resolved *fixed* (fixed_version `7.1.6-1`); the suite
-    migrated onto a fixed 7.1 kernel on 2026-08-17.
+  - forky (testing) resolved *fixed* (fixed_version `7.1.6-1`); `7.1.6-1`
+    migrated to testing on 2026-08-07, per snapshot.debian.org's
+    `dists/testing` index.
   - trixie resolved *fixed*; fixed_version `6.12.101-1` (the 6.12 branch's
     first-fixed release), present in both `trixie` and `trixie-security`,
     first seen in the archive 2026-08-06 per snapshot.debian.org.
